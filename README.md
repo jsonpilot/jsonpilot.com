@@ -6,7 +6,7 @@ https://jsonpilot.com
 Built with **Next.js 16 (App Router) + TypeScript**, exported as a **static site**. All JSON processing
 happens in the browser; there is no backend.
 
-## Commands
+## Commands  
 
 Requires **Node.js 26** (the current LTS; see `.nvmrc`). With nvm: `nvm install 26 && nvm use`.
   
