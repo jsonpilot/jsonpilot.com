@@ -9,7 +9,7 @@ happens in the browser; there is no backend.
 ## Commands
 
 Requires **Node.js 26** (the current LTS; see `.nvmrc`). With nvm: `nvm install 26 && nvm use`.
-
+  
 | Command | What it does |
 |---|---|
 | `npm install` | Install dependencies |
