@@ -19,7 +19,7 @@ Requires **Node.js 26** (the current LTS; see `.nvmrc`). With nvm: `nvm install 
 | `npm run check` | Typecheck + lint + unit tests (run before committing) |
 | `npm run typecheck` / `lint` / `test` | The individual checks (`test:watch` for watch mode) |
 | `npm run test:e2e` | Browser tests against `out/` (run `npm run build` first; uses installed Google Chrome) |
-
+ 
 ## Deploying
 
 The site deploys to **Vercel from GitHub**: every push to `main` goes live, every pull request gets
