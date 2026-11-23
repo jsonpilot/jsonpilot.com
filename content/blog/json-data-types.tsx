@@ -157,7 +157,7 @@ export default function Post() {
 
       <h2>6. Object</h2>
       <p>
-        An object is a group of key–value pairs inside curly braces. Each key is a string in double quotes. A colon and a
+        An object is a group of key-value pairs inside curly braces. Each key is a string in double quotes. A colon and a
         value come after it.
       </p>
       <pre><code>{`{

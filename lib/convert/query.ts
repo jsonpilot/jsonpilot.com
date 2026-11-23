@@ -8,7 +8,7 @@ export type PathMatch = { path: string; value: JsonValue };
 export function queryJsonPath(value: JsonValue, path: string): PathMatch[] {
   const expr = path.trim();
   if (!expr) return [];
-  if (!expr.startsWith('$')) throw new Error('A JSONPath expression starts with $ — for example $.store.book[*].author');
+  if (!expr.startsWith('$')) throw new Error('A JSONPath expression starts with $, for example $.store.book[*].author');
   const results = JSONPath({
     path: expr,
     json: toPlain(value, { bigint: true }) as object,

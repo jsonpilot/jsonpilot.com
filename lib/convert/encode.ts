@@ -52,10 +52,10 @@ export function base64Encode(text: string, opts: { urlSafe: boolean; lineBreaks:
 
 export function base64Decode(text: string): string {
   const clean = text.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
-  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) throw new Error('That isn’t valid Base64 — it contains characters outside A–Z, a–z, 0–9, +, /, - and _');
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) throw new Error('That isn’t valid Base64. It contains characters outside A to Z, a to z, 0 to 9, +, /, - and _');
   const padded = clean + '='.repeat((4 - (clean.length % 4)) % 4);
   let bin: string;
-  try { bin = atob(padded); } catch { throw new Error('That isn’t valid Base64 — the length or padding is wrong'); }
+  try { bin = atob(padded); } catch { throw new Error('That isn’t valid Base64. The length or padding is wrong'); }
   const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
   try {
     return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
@@ -84,7 +84,7 @@ function relative(seconds: number, now: number): string {
 export function decodeJwt(token: string, now = Math.floor(Date.now() / 1000)): JwtInfo {
   const t = token.trim().replace(/^Bearer\s+/i, '');
   const parts = t.split('.');
-  if (parts.length === 5) throw new Error('This looks like an encrypted JWT (JWE) — its payload can’t be read without the key');
+  if (parts.length === 5) throw new Error('This looks like an encrypted JWT (JWE). Its payload can’t be read without the key');
   if (parts.length !== 3) throw new Error(`A JWT has 3 parts separated by dots; this has ${parts.length}`);
   const decodePart = (p: string, label: string) => {
     let text: string;
@@ -96,15 +96,15 @@ export function decodeJwt(token: string, now = Math.floor(Date.now() / 1000)): J
   const notes: string[] = [];
   const h = header as Record<string, unknown>;
   const pl = (payload && typeof payload === 'object' && !Array.isArray(payload) ? payload : {}) as Record<string, unknown>;
-  if (typeof h.alg === 'string') notes.push(h.alg === 'none' ? '⚠ alg is “none” — this token is unsigned' : `Algorithm ${h.alg}`);
+  if (typeof h.alg === 'string') notes.push(h.alg === 'none' ? '⚠ alg is “none”, so this token is unsigned' : `Algorithm ${h.alg}`);
   for (const [claim, label] of Object.entries(TIME_CLAIMS)) {
     const v = Number(pl[claim]);
     if (pl[claim] !== undefined && Number.isFinite(v)) {
       const when = new Date(v * 1000).toISOString().replace('.000Z', 'Z');
-      const expired = claim === 'exp' && v < now ? ' — EXPIRED' : '';
+      const expired = claim === 'exp' && v < now ? ' (EXPIRED)' : '';
       notes.push(`${label} ${when} (${relative(v, now)})${expired}`);
     }
   }
-  notes.push('Signature not verified — decoding only reads the token, it doesn’t prove it’s genuine');
+  notes.push('Signature not verified. Decoding only reads the token, it doesn’t prove it’s genuine');
   return { header, payload, notes };
 }

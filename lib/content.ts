@@ -20,9 +20,9 @@ export const FAQS: [question: string, answer: string][] = [
   ['Which formats can I convert JSON to and from?',
     'CSV, Excel (.xlsx), YAML, XML and SQL in both directions, plus JSON to Markdown tables and flattened key paths. Every converter runs entirely in your browser, and large numbers such as 64-bit IDs are kept exact.'],
   ['How do I fix broken JSON from ChatGPT or another LLM?',
-    'Paste it into JSON Repair. It removes the surrounding text and ```json fences, quotes keys, converts single quotes, removes trailing commas and comments, turns Python True/None into true/null, and closes truncated output — listing every fix it made.'],
+    'Paste it into JSON Repair. It removes the surrounding text and ```json fences, quotes keys, converts single quotes, removes trailing commas and comments, turns Python True/None into true/null, and closes truncated output. It lists every fix it made.'],
   ['Can I generate TypeScript types or classes from JSON?',
-    'Yes. The code generators turn a JSON sample into TypeScript interfaces, Python dataclasses or Pydantic models, Java, C#, Go, Kotlin, Swift, Rust or PHP types — with nested types, optional fields and correct number types.'],
+    'Yes. The code generators turn a JSON sample into TypeScript interfaces, Python dataclasses or Pydantic models, Java, C#, Go, Kotlin, Swift, Rust or PHP types, with nested types, optional fields and correct number types.'],
   ['How many tokens does my JSON use in GPT or Claude?',
     'Use the JSON Token Counter. It gives exact counts for OpenAI tokenizers (GPT-4o and GPT-4), a labelled estimate for other models, and shows how much minifying saves.'],
   ['Does JSONPilot change large numbers like IDs?',
@@ -40,7 +40,7 @@ export const FAQS: [question: string, answer: string][] = [
   ['What’s the difference between JSON and YAML?',
     'JSON is strict and simple to parse. YAML is a superset of JSON that is more human-friendly, supports comments and relies on indentation. Both are common for configuration files.'],
   ['What is a JSON Schema?',
-    'A JSON Schema describes the expected structure of JSON data — required fields, types and allowed values. It is used to validate API payloads and keep data consistent.'],
+    'A JSON Schema describes the expected structure of JSON data: required fields, types and allowed values. It is used to validate API payloads and keep data consistent.'],
 ];
 
 export const FEATURES: [icon: IconName, title: string, text: string][] = [
@@ -49,5 +49,5 @@ export const FEATURES: [icon: IconName, title: string, text: string][] = [
   ['minimize', 'Minify', 'Strip whitespace to shrink payloads before sending them over the wire.'],
   ['tree', 'Tree view', 'Explore deeply nested data as a collapsible tree. Large arrays load on demand.'],
   ['shield', 'Private by design', 'Your JSON never leaves your device. No uploads, no accounts, no tracking of your data.'],
-  ['sparkles', 'Exact numbers', 'Big IDs and decimals like 1.10 are never rounded or rewritten — a problem with most online JSON tools.'],
+  ['sparkles', 'Exact numbers', 'Big IDs and decimals like 1.10 are never rounded or rewritten, a common problem with online JSON tools.'],
 ];

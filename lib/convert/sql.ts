@@ -47,7 +47,7 @@ const TYPES: Record<Dialect, Record<ColType, string>> = {
 
 export function jsonToSql(value: JsonValue, opts: { table: string; dialect: Dialect; create: boolean; flatten: boolean; batch: number }) {
   const records = Array.isArray(value) ? value : [value];
-  if (!records.length) throw new Error('The array is empty — nothing to insert');
+  if (!records.length) throw new Error('The array is empty, so there is nothing to insert');
   if (!records.every(isObject)) throw new Error('Expected an object or an array of objects (one object per row)');
   const rows = (records as JsonObject[]).map((r) => (opts.flatten ? flattenJson(r, { separator: '_', brackets: false }) : r));
 
@@ -211,7 +211,7 @@ export function sqlToJson(sql: string, opts: { inferBooleans: boolean }) {
       const entry = tables.get(t) ?? { columns: null, rows: [] };
       tables.set(t, entry);
       const columns = peek()?.v === '(' ? identList() : entry.columns;
-      if (!isWord(peek(), 'VALUES') && !isWord(peek(), 'VALUE')) throw new SqlError('Expected VALUES — only INSERT … VALUES statements are supported', peek()?.pos ?? sql.length);
+      if (!isWord(peek(), 'VALUES') && !isWord(peek(), 'VALUE')) throw new SqlError('Expected VALUES. Only INSERT … VALUES statements are supported', peek()?.pos ?? sql.length);
       p++;
       for (;;) {
         expect('(');

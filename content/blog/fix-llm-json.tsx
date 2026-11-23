@@ -3,7 +3,7 @@ import type { PostMeta } from '@/lib/blog';
 
 export const meta: PostMeta = {
   slug: 'fix-llm-json',
-  title: 'How to Fix Broken JSON from ChatGPT and Other AI Tools?',
+  title: 'How to Fix Broken JSON from ChatGPT?',
   description: 'Why AI tools like ChatGPT give broken JSON, and how to fix it: stop it early, check every reply, and repair what is left.',
   date: '2026-11-23',
   readingMinutes: 5,

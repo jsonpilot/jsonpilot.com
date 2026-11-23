@@ -32,7 +32,7 @@ export function jsonToMarkdown(value: JsonValue, opts: { flatten: boolean; align
   } else {
     throw new Error('Expected an object or an array at the top level');
   }
-  if (!rows.length) throw new Error('Nothing to put in a table — the array is empty');
+  if (!rows.length) throw new Error('Nothing to put in a table: the array is empty');
 
   const sep = opts.align === 'center' ? ':---:' : opts.align === 'right' ? '---:' : '---';
   const line = (cells: string[]) => `| ${cells.join(' | ')} |`;

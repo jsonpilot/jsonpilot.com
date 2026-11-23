@@ -31,7 +31,7 @@ export default function Post() {
 
       <h2>What are JSON and XML?</h2>
       <p>
-        <strong>JSON</strong> stands for JavaScript Object Notation. It stores data as key–value pairs. A key is a name,
+        <strong>JSON</strong> stands for JavaScript Object Notation. It stores data as key-value pairs. A key is a name,
         and the value is the data that goes with it. Pairs are grouped inside curly braces. If you are new to it, start
         with <Link href="/blog/what-is-json">What is JSON?</Link>
       </p>

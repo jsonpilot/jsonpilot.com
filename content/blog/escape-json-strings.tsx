@@ -75,7 +75,7 @@ export default function Post() {
       <h3>What does {`\\uXXXX`} mean?</h3>
       <p>
         After <code>{`\\u`}</code> come exactly four <strong>hexadecimal</strong> digits. Hexadecimal is a way to write
-        numbers with 0–9 and A–F. The four digits are the character’s number in Unicode, the standard list of all
+        numbers with 0 to 9 and A to F. The four digits are the character’s number in Unicode, the standard list of all
         characters. For example, <code>{`\\u00e9`}</code> is “é”.
       </p>
       <p>

@@ -92,13 +92,13 @@ export default function Post() {
         claims too, like <code>email</code> or <code>roles</code>.
       </p>
       <ul>
-        <li><code>iss</code> (issuer) — who made the token, such as your login server.</li>
-        <li><code>sub</code> (subject) — who the token is about, usually a user ID.</li>
-        <li><code>aud</code> (audience) — which app or API the token is for.</li>
-        <li><code>exp</code> (expiration time) — after this time, the token must not be accepted.</li>
-        <li><code>nbf</code> (not before) — the token must not be accepted before this time.</li>
-        <li><code>iat</code> (issued at) — when the token was made.</li>
-        <li><code>jti</code> (JWT ID) — a unique ID for this token.</li>
+        <li><code>iss</code> (issuer): who made the token, such as your login server.</li>
+        <li><code>sub</code> (subject): who the token is about, usually a user ID.</li>
+        <li><code>aud</code> (audience): which app or API the token is for.</li>
+        <li><code>exp</code> (expiration time): after this time, the token must not be accepted.</li>
+        <li><code>nbf</code> (not before): the token must not be accepted before this time.</li>
+        <li><code>iat</code> (issued at): when the token was made.</li>
+        <li><code>jti</code> (JWT ID): a unique ID for this token.</li>
       </ul>
 
       <h3>Expiry times are Unix seconds</h3>

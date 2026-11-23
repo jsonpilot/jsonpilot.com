@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.name,
     short_name: SITE.name,
-    description: 'Free, private JSON tools: validate, format, repair, convert, generate code and more — works offline.',
+    description: 'Free, private JSON tools: validate, format, repair, convert, generate code and more. Works offline.',
     id: '/',
     start_url: '/',
     scope: '/',

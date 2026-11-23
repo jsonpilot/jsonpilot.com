@@ -31,11 +31,11 @@ export default function PrivacyPage() {
         <p>Two optional features keep data in your own browser only:</p>
         <ul>
           <li>
-            <strong>Keep after reload</strong> — if you tick this box in the editor, your JSON is saved in your
+            <strong>Keep after reload</strong>: if you tick this box in the editor, your JSON is saved in your
             browser’s local storage so it is still there next time. Untick it to delete it.
           </li>
           <li>
-            <strong>Share links</strong> — a share link contains your JSON, compressed, in the part of the URL after
+            <strong>Share links</strong>: a share link contains your JSON, compressed, in the part of the URL after
             the “#”. Browsers do not send that part to the web server, but anyone you give the link to can read the
             data, and it may be stored in your browser history or wherever you paste the link.
           </li>
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
 
         <h2 id="hosting">Server logs</h2>
         <p>
-          Like any website, our web server receives standard technical information when your browser requests a page —
+          Like any website, our web server receives standard technical information when your browser requests a page,
           such as your IP address, the page requested, the time, and your browser’s user agent. These logs are used to
           keep the site secure and working and are deleted routinely. They never contain the data you use in the tools.
         </p>
@@ -81,8 +81,8 @@ export default function PrivacyPage() {
         <p>
           Depending on where you live (for example under the GDPR or UK GDPR), you may have the right to access, correct
           or delete personal data we hold about you, to object to or restrict its processing, to data portability, and to
-          withdraw consent at any time. Because we hold very little personal data — typically only emails you have sent us
-          — most requests are simple: just <Link href="/contact">get in touch</Link>. You may also complain to your local
+          withdraw consent at any time. Because we hold very little personal data (typically only emails you have sent us),
+          most requests are simple: just <Link href="/contact">get in touch</Link>. You may also complain to your local
           data protection authority.
         </p>
 

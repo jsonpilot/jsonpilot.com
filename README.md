@@ -8,7 +8,7 @@ happens in the browser; there is no backend.
 
 ## Commands
 
-Requires Node.js 22 (see `.nvmrc`; `nvm use` picks it up). Node 20.19+ also works.
+Requires **Node.js 26** (the current LTS; see `.nvmrc`). With nvm: `nvm install 26 && nvm use`.
 
 | Command | What it does |
 |---|---|
@@ -47,7 +47,7 @@ uploaded to any static host (Apache) — see the end of this section.
 1. Sign in at vercel.com with GitHub → **Add New… → Project** → **Import** the repository
    (allow the Vercel GitHub app to access it when asked).
 2. Leave the detected settings as they are: Framework **Next.js**, default build and output settings,
-   no environment variables. Node.js 22 is picked up from `package.json`.
+   no environment variables. Node.js 26 is picked up from `package.json` (`engines.node`).
 3. Click **Deploy**. When it finishes, open the `*.vercel.app` URL and check a few tools.
 
 ### 3. Point jsonpilot.com at Vercel

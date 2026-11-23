@@ -178,7 +178,7 @@ export function JsonTool({ mode = 'all' }: { mode?: JsonToolMode }) {
       return toast('Fix the JSON error first');
     }
     setContent(r.output!);
-    toast(r.duplicates.length ? `${done} — duplicate keys were merged (last value kept). Ctrl+Z to undo.` : done);
+    toast(r.duplicates.length ? `${done}. Duplicate keys were merged (last value kept). Ctrl+Z to undo.` : done);
   };
 
   const actions = {
@@ -208,7 +208,7 @@ export function JsonTool({ mode = 'all' }: { mode?: JsonToolMode }) {
     copy: () => {
       const text = getText();
       if (!text) return toast('Nothing to copy');
-      copyText(text).then(() => toast('Copied to clipboard'), () => toast('Copy failed — select and copy manually'));
+      copyText(text).then(() => toast('Copied to clipboard'), () => toast('Copy failed. Select and copy manually'));
     },
     download: () => {
       const text = getText();
@@ -220,9 +220,9 @@ export function JsonTool({ mode = 'all' }: { mode?: JsonToolMode }) {
       if (!text.trim()) return toast('Nothing to share yet');
       if (!canShare()) return toast('Share links need a newer browser');
       const url = `${window.location.origin}${window.location.pathname}#json=${await encodeShare(text)}`;
-      if (url.length > MAX_SHARE_URL) return toast(`Too large for a link (${formatBytes(url.length)} compressed; limit ${formatBytes(MAX_SHARE_URL)}) — use Download instead`);
+      if (url.length > MAX_SHARE_URL) return toast(`Too large for a link (${formatBytes(url.length)} compressed; limit ${formatBytes(MAX_SHARE_URL)}). Use Download instead`);
       copyText(url).then(
-        () => toast('Share link copied — the JSON is inside the link; nothing is uploaded'),
+        () => toast('Share link copied. The JSON is inside the link, so nothing is uploaded'),
         () => toast('Could not copy the link'),
       );
     },
@@ -273,7 +273,7 @@ export function JsonTool({ mode = 'all' }: { mode?: JsonToolMode }) {
     store.set(KEEP_KEY, on ? '1' : '0');
     if (!on) { store.del(DOC_KEY); return toast('This browser will no longer keep your JSON'); }
     const text = getText();
-    if (text.length > MAX_SAVED) return toast('On — but this document is too large (over 2 MB) to keep');
+    if (text.length > MAX_SAVED) return toast('This document is too large (over 2 MB) to keep');
     store.set(DOC_KEY, text);
     toast('Your JSON will be kept in this browser only');
   };
@@ -388,7 +388,7 @@ export function JsonTool({ mode = 'all' }: { mode?: JsonToolMode }) {
             <div className="editor-empty-card">
               <span className="editor-empty-icon"><Icon name="braces" size={26} /></span>
               <p className="editor-empty-title">Paste, drop or type your JSON</p>
-              <p className="editor-empty-text">It’s checked as you type — nothing is uploaded.</p>
+              <p className="editor-empty-text">It’s checked as you type, and nothing is uploaded.</p>
               <div className="editor-empty-actions">
                 <button type="button" className="btn btn-primary" onClick={actions.paste}><Icon name="copy" />Paste from clipboard</button>
                 <button type="button" className="btn" onClick={actions.upload}><Icon name="upload" />Upload file</button>

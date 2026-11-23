@@ -45,13 +45,13 @@ describe('errors', () => {
   const err = (s: string) => { try { parse(s); } catch (e) { return [(e as JsonSyntaxError).message, (e as JsonSyntaxError).pos] as const; } return null; };
   it.each([
     ['{"a": 1,}', 'Trailing comma before “}” is not allowed', 8],
-    ['[1, 2', "Unexpected end of input — missing ']'", 5],
+    ['[1, 2', "Unexpected end of input: missing ']'", 5],
     ["{'a': 1}", 'Property names must use double quotes, not single quotes', 1],
-    ['{"a": True}', '“True” is Python — JSON uses true, false and null', 6],
+    ['{"a": True}', '“True” is Python. JSON uses true, false and null', 6],
     ['{"a": 01}', 'Invalid number (leading zeros are not allowed)', 6],
     ['{"a": "x', 'Unterminated string', 6],
     ['[1] 2', 'Unexpected content after the end of the JSON value', 4],
-    ['{"a": “b”}', 'Curly “smart” quotes aren’t valid — use straight double quotes (")', 6],
+    ['{"a": “b”}', 'Curly “smart” quotes aren’t valid. Use straight double quotes (")', 6],
   ])('%s', (src, msg, pos) => expect(err(src)).toEqual([msg, pos]));
   it('agrees with JSON.parse on validity for random-ish inputs', () => {
     for (const s of ['{}', '[]', '""', '0', '-1.5e-3', '{"a":[{}]}', '[,]', '{"a"}', '1.', '.5', '-', '"\\x"', 'nul', '[1,]']) {

@@ -58,18 +58,18 @@ export default function Post() {
 
       <h2>JSONPath syntax: the basic parts</h2>
       <ul>
-        <li><code>$</code> — the root. This means the whole document. Every expression starts here.</li>
-        <li><code>.key</code> — the value of a key, like <code>.shop</code>.</li>
+        <li><code>$</code>: the root. This means the whole document. Every expression starts here.</li>
+        <li><code>.key</code>: the value of a key, like <code>.shop</code>.</li>
         <li>
-          <code>['key']</code> — the same thing in bracket form. Use it when a key has spaces or dashes, like{' '}
+          <code>['key']</code>: the same thing in bracket form. Use it when a key has spaces or dashes, like{' '}
           <code>['first name']</code>.
         </li>
-        <li><code>[0]</code> — one item in a list (array). Counting starts at 0.</li>
-        <li><code>[*]</code> — every item in a list, or every value in an object. This is called a wildcard.</li>
-        <li><code>[0:2]</code> — a slice (a part of a list): items 0 and 1. The end number is not included.</li>
-        <li><code>..</code> — search at every level. This is called recursive descent.</li>
-        <li><code>{`[?( … )]`}</code> — a filter. It keeps only the items that pass a test.</li>
-        <li><code>@</code> — inside a filter, the item being tested right now.</li>
+        <li><code>[0]</code>: one item in a list (array). Counting starts at 0.</li>
+        <li><code>[*]</code>: every item in a list, or every value in an object. This is called a wildcard.</li>
+        <li><code>[0:2]</code>: a slice (a part of a list): items 0 and 1. The end number is not included.</li>
+        <li><code>..</code>: search at every level. This is called recursive descent.</li>
+        <li><code>{`[?( … )]`}</code>: a filter. It keeps only the items that pass a test.</li>
+        <li><code>@</code>: inside a filter, the item being tested right now.</li>
       </ul>
 
       <h2>JSONPath examples with results</h2>

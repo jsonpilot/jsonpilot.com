@@ -120,7 +120,7 @@ describe('schema', () => {
   it('warns about unknown keywords (typos)', () => {
     const r = validateSchema(j('{}'), j('{"type":"object","requred":["name"]}'));
     expect(r.ok).toBe(true);
-    expect(r.warnings).toEqual(['Unknown keyword “requred” is ignored — is it a typo?']);
+    expect(r.warnings).toEqual(['Unknown keyword “requred” is ignored. Is it a typo?']);
   });
   it('validates big integers as integers', () =>
     expect(validateSchema(j('{"id":12345678901234567890}'), j('{"properties":{"id":{"type":"integer"}}}'))).toMatchObject({ ok: true }));

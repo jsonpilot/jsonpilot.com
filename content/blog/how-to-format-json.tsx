@@ -77,7 +77,7 @@ export default function Post() {
         <li>Copy the result or download it. Ctrl + Z undoes the formatting.</li>
       </ol>
       <p>
-        You can also turn on <strong>Sort keys</strong> to put every object’s keys in A–Z order. This helps when you
+        You can also turn on <strong>Sort keys</strong> to put every object’s keys in A to Z order. This helps when you
         compare two versions of a file.
       </p>
       <p>
@@ -137,7 +137,7 @@ print(json.dumps(data, indent=2))`}</code></pre>
       <p>Two extra options are useful:</p>
       <ul>
         <li>
-          <code>sort_keys=True</code> sorts the keys A–Z.
+          <code>sort_keys=True</code> sorts the keys A to Z.
         </li>
         <li>
           <code>ensure_ascii=False</code> keeps letters like é and emoji as they are. Without it, they turn into codes

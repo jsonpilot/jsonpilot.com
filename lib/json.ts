@@ -53,7 +53,7 @@ export function parse(s: string): ParseResult {
   const duplicates: DuplicateKey[] = [];
 
   const fail = (message: string, at: number = i): never => { throw new JsonSyntaxError(message, at); };
-  const eoi = (what?: string) => fail('Unexpected end of input' + (what ? ` — missing ${what}` : ''));
+  const eoi = (what?: string) => fail('Unexpected end of input' + (what ? `: missing ${what}` : ''));
 
   function ws() {
     while (i < n) {
@@ -77,12 +77,12 @@ export function parse(s: string): ParseResult {
     const ch = s[i];
     if (ch === "'") fail('Strings must use double quotes, not single quotes');
     if (ch === '/') fail('Comments are not allowed in JSON');
-    if (ch === '“' || ch === '”') fail('Curly “smart” quotes aren’t valid — use straight double quotes (")');
+    if (ch === '“' || ch === '”') fail('Curly “smart” quotes aren’t valid. Use straight double quotes (")');
     if (/[A-Za-z_$]/.test(ch)) {
       const word = /^[A-Za-z_$][\w$]*/.exec(s.slice(i, i + 40))![0];
       if (/^(undefined|NaN|Infinity)$/.test(word)) fail(`“${word}” is not a valid JSON value`);
-      if (/^(True|False|None)$/.test(word)) fail(`“${word}” is Python — JSON uses true, false and null`);
-      fail(`Unexpected token “${word}” — strings must be wrapped in double quotes`);
+      if (/^(True|False|None)$/.test(word)) fail(`“${word}” is Python. JSON uses true, false and null`);
+      fail(`Unexpected token “${word}”. Strings must be wrapped in double quotes`);
     }
     return fail(`Unexpected character “${ch}”`);
   }
@@ -119,7 +119,7 @@ export function parse(s: string): ParseResult {
       if (c === 44) { i++; continue; }
       if (c === 125) { i++; depth--; return obj; }
       if (i >= n) eoi("'}'");
-      fail('Expected “,” or “}” after property value — is a comma missing?');
+      fail('Expected “,” or “}” after property value. Is a comma missing?');
     }
   }
 
@@ -139,7 +139,7 @@ export function parse(s: string): ParseResult {
       }
       if (c === 93) { i++; depth--; return arr; }
       if (i >= n) eoi("']'");
-      fail('Expected “,” or “]” after array item — is a comma missing?');
+      fail('Expected “,” or “]” after array item. Is a comma missing?');
     }
   }
 
@@ -165,7 +165,7 @@ export function parse(s: string): ParseResult {
           case 't': out += '\t'; break;
           case 'u': {
             const hex = s.substr(i + 2, 4);
-            if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail('Invalid \\u escape — expected 4 hex digits');
+            if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail('Invalid \\u escape: expected 4 hex digits');
             out += String.fromCharCode(parseInt(hex, 16));
             i += 4;
             break;
@@ -176,7 +176,7 @@ export function parse(s: string): ParseResult {
         chunk = i;
         continue;
       }
-      if (c === 10) fail('Unterminated string — line breaks must be escaped as \\n');
+      if (c === 10) fail('Unterminated string. Line breaks must be escaped as \\n');
       if (c < 32) fail('Control characters must be escaped inside strings');
       i++;
     }
@@ -196,13 +196,13 @@ export function parse(s: string): ParseResult {
     }
     if (s.charCodeAt(i) === 46) {
       i++;
-      if (!/\d/.test(s[i] ?? '')) fail('Invalid number — expected digits after the decimal point', start);
+      if (!/\d/.test(s[i] ?? '')) fail('Invalid number: expected digits after the decimal point', start);
       while (i < n && s.charCodeAt(i) >= 48 && s.charCodeAt(i) <= 57) i++;
     }
     if (s[i] === 'e' || s[i] === 'E') {
       i++;
       if (s[i] === '+' || s[i] === '-') i++;
-      if (!/\d/.test(s[i] ?? '')) fail('Invalid number — expected digits in the exponent', start);
+      if (!/\d/.test(s[i] ?? '')) fail('Invalid number: expected digits in the exponent', start);
       while (i < n && s.charCodeAt(i) >= 48 && s.charCodeAt(i) <= 57) i++;
     }
     const raw = s.slice(start, i);

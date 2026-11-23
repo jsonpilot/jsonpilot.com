@@ -19,7 +19,7 @@ function toCell(v: JsonValue | undefined): Cell {
 
 export function jsonToRows(value: JsonValue, opts: { flatten: boolean }): { header: string[]; rows: Cell[][] } {
   const records = Array.isArray(value) ? value : [value];
-  if (!records.length) throw new Error('The array is empty — nothing to export');
+  if (!records.length) throw new Error('The array is empty, so there is nothing to export');
   if (records.every(Array.isArray)) {
     return { header: [], rows: (records as JsonValue[][]).map((r) => r.map(toCell)) };
   }

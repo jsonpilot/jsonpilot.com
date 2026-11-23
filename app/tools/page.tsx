@@ -5,8 +5,8 @@ import { SITE } from '@/lib/site';
 import { TOOLS, toolHref } from '@/lib/tools';
 
 export const metadata = pageMeta({
-  title: `All ${TOOLS.length} Free JSON Tools`,
-  description: `All ${TOOLS.length} free JSON tools: validate, format, repair, view, query, convert to CSV, Excel, YAML or SQL, and generate code — all in your browser.`,
+  title: 'All JSON Tools',
+  description: `All ${TOOLS.length} free JSON tools: validate, format, repair, view, query, convert to CSV, Excel, YAML or SQL, and generate code, all in your browser.`,
   path: '/tools',
 });
 
@@ -27,7 +27,7 @@ export default function ToolsPage() {
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools' }]} />
           <h1>All JSON Tools</h1>
           <p className="lead">
-            {TOOLS.length} free tools for working with JSON. Every one runs locally in your browser — your data is never uploaded.
+            {TOOLS.length} free tools for working with JSON. Every one runs locally in your browser. Your data is never uploaded.
           </p>
         </div>
       </section>

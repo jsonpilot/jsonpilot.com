@@ -55,15 +55,15 @@ id,address.city,address.country
       </p>
       <ul>
         <li>
-          <strong>One column per item</strong> — <code>tags.0</code>, <code>tags.1</code>… This works well for short
+          <strong>One column per item</strong>: <code>tags.0</code>, <code>tags.1</code>… This works well for short
           lists that always have the same length. It is hard to use when the lengths change.
         </li>
         <li>
-          <strong>JSON text in one cell</strong> — <code>["math","poetry"]</code>. Nothing is lost, and it is small. But
+          <strong>JSON text in one cell</strong>: <code>["math","poetry"]</code>. Nothing is lost, and it is small. But
           the program that gets the file has to read the JSON text.
         </li>
         <li>
-          <strong>One row per item</strong> — this is also called “exploding” the array. You repeat the other fields on
+          <strong>One row per item</strong>: this is also called “exploding” the array. You repeat the other fields on
           every row. This is best for looking at the data in a spreadsheet or a report tool. But you get more rows than
           records.
         </li>

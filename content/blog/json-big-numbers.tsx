@@ -40,7 +40,7 @@ export default function Post() {
       </p>
       <p>
         In JavaScript, every <code>number</code> is a 64-bit floating-point value. The official name for this format is
-        IEEE 754 double precision. It keeps about 15–17 significant digits (the digits that carry meaning). It can only
+        IEEE 754 double precision. It keeps about 15 to 17 significant digits (the digits that carry meaning). It can only
         store whole numbers exactly up to <code>2^53 − 1</code>:
       </p>
       <pre><code>{`Number.MAX_SAFE_INTEGER // 9007199254740991`}</code></pre>

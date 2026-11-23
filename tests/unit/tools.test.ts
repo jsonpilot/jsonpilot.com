@@ -126,7 +126,7 @@ describe('encode', () => {
     const r = decodeJwt(`Bearer ${token}`, 1_000_003_600);
     expect(r.payload).toEqual({ sub: '42', exp: 1_000_000_000, iat: 999_996_400 });
     expect(r.notes).toContain('Algorithm HS256');
-    expect(r.notes.find((n) => n.startsWith('Expires'))).toBe('Expires 2001-09-09T01:46:40Z (1 hour ago) — EXPIRED');
+    expect(r.notes.find((n) => n.startsWith('Expires'))).toBe('Expires 2001-09-09T01:46:40Z (1 hour ago) (EXPIRED)');
     expect(() => decodeJwt('a.b')).toThrow(/3 parts/);
   });
 });

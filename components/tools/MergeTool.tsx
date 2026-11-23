@@ -54,7 +54,7 @@ export function MergeTool() {
         kind: 'ok',
         label: 'Merged',
         text: r.conflicts
-          ? `${plural(r.conflicts, 'conflict')} resolved — ${opts.winner === 'right' ? 'right' : 'left'} side kept`
+          ? `${plural(r.conflicts, 'conflict')} resolved (${opts.winner === 'right' ? 'right' : 'left'} side kept)`
           : 'No conflicting values',
       });
     } else {

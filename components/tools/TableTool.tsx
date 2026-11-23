@@ -58,7 +58,7 @@ export function TableTool() {
   const toggleSort = (col: number) =>
     setSortState(sort?.col !== col ? { col, dir: 1, layout } : sort.dir === 1 ? { col, dir: -1, layout } : null);
 
-  let status: StatusState = { kind: 'idle', text: 'Paste a JSON array of objects — or JSON that contains one.' };
+  let status: StatusState = { kind: 'idle', text: 'Paste a JSON array of objects, or JSON that contains one.' };
   if (analysis.kind === 'invalid') status = { kind: 'error', label: 'Invalid JSON', text: 'Fix the error above to see the table.' };
   else if (table) {
     status = {
@@ -129,7 +129,7 @@ export function TableTool() {
                       <td className="row-num">{r + 1}</td>
                       {row.map((c, i) => (
                         <td key={i} className={`cell-${c.kind}`} title={c.kind === 'missing' ? 'Key not present' : undefined}>
-                          {c.kind === 'missing' ? '—' : c.text}
+                          {c.kind === 'missing' ? '' : c.text}
                         </td>
                       ))}
                     </tr>

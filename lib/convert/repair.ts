@@ -53,7 +53,7 @@ const PROBLEM: Record<Kind, string> = {
   otherQuote: 'Strings must use straight double quotes (")',
   innerQuote: 'Unescaped quote inside string',
   unquotedKey: 'Property names must be wrapped in double quotes',
-  python: 'True/False/None are Python — JSON uses true, false and null',
+  python: 'True/False/None are Python. JSON uses true, false and null',
   literalCase: 'true, false and null must be lowercase',
   undefined: '“undefined” is not a valid value',
   nonFinite: 'NaN and Infinity are not valid JSON numbers',
@@ -68,7 +68,7 @@ const PROBLEM: Record<Kind, string> = {
   unterminated: 'Unterminated string',
   mismatch: 'Mismatched bracket',
   unexpected: 'Unexpected character',
-  bareword: 'Unexpected word — strings must be wrapped in double quotes',
+  bareword: 'Unexpected word. Strings must be wrapped in double quotes',
   wrapper: 'Unexpected content after the end of the JSON value',
   concat: 'Unexpected content after the end of the JSON value',
   ws: 'Non-standard whitespace character',
@@ -140,7 +140,7 @@ function run(text: string, mode: Mode, region: Region): { output: string; fixes:
   function fix(pos: number, kind: Kind, message: string, problem?: string) {
     if (strict && !ALLOWED[mode as 'jsonc' | 'json5'].has(kind)) {
       const { line, col } = lineCol(text, pos);
-      throw new Error(`${problem ?? PROBLEM[kind]} at line ${line}, column ${col} — not valid ${mode === 'json5' ? 'JSON5' : 'JSONC'}.`);
+      throw new Error(`${problem ?? PROBLEM[kind]} at line ${line}, column ${col}. This is not valid ${mode === 'json5' ? 'JSON5' : 'JSONC'}.`);
     }
     fixes.push({ pos, message });
   }
@@ -237,7 +237,7 @@ function run(text: string, mode: Mode, region: Region): { output: string; fixes:
       if (commaPos >= 0) { edit(commaPos, 1, ''); fix(commaPos, kind, message); commaPos = -1; }
     };
     const close = (pos: number, kind: Kind) => {
-      fix(pos, kind, `Added missing \`${closeStr}\``, kind === 'truncated' ? `Unexpected end of input — missing “${closeStr}”` : undefined);
+      fix(pos, kind, `Added missing \`${closeStr}\``, kind === 'truncated' ? `Unexpected end of input: missing “${closeStr}”` : undefined);
       edit(lastEnd, 0, closeStr);
       stack.pop();
     };
@@ -442,7 +442,7 @@ function run(text: string, mode: Mode, region: Region): { output: string; fixes:
     if (q !== 34) {
       if (q === 39) fix(start, 'singleQuote', 'Replaced single quotes with double quotes');
       else if (q === 96) fix(start, 'otherQuote', 'Replaced backticks with double quotes', 'Strings must use double quotes, not backticks');
-      else fix(start, 'otherQuote', 'Replaced curly quotes with double quotes', 'Curly “smart” quotes aren’t valid — use straight double quotes (")');
+      else fix(start, 'otherQuote', 'Replaced curly quotes with double quotes', 'Curly “smart” quotes aren’t valid. Use straight double quotes (")');
       edit(start, 1, '"');
     }
 
@@ -663,7 +663,7 @@ function run(text: string, mode: Mode, region: Region): { output: string; fixes:
     }
     while (j > start + 1 && isWsCode(text.charCodeAt(j - 1))) j--;
     const value = text.slice(start, j);
-    fix(start, 'bareword', `Quoted bare value \`${short(value)}\``, `Unexpected “${short(value, 20)}” — strings must be wrapped in double quotes`);
+    fix(start, 'bareword', `Quoted bare value \`${short(value)}\``, `Unexpected “${short(value, 20)}”. Strings must be wrapped in double quotes`);
     edit(start, j - start, JSON.stringify(value));
     i = j;
   }
@@ -671,7 +671,7 @@ function run(text: string, mode: Mode, region: Region): { output: string; fixes:
   // ---------- top level ----------
 
   skipWs();
-  if (i >= n) throw new Error(strict ? 'The input is empty (or contains only comments) — there is no JSON value to convert.' : 'No JSON found — the input contains only whitespace or comments.');
+  if (i >= n) throw new Error(strict ? 'The input is empty (or contains only comments). There is no JSON value to convert.' : 'No JSON found. The input contains only whitespace or comments.');
   const firstStart = i;
   parseValue('top');
   let lastEnd = i;
@@ -692,7 +692,7 @@ function run(text: string, mode: Mode, region: Region): { output: string; fixes:
       break;
     }
     if (c === 125 || c === 93) {
-      fix(i, 'unexpected', `Removed extra \`${text[i]}\``, `Unexpected “${text[i]}” — there is no matching opening bracket`);
+      fix(i, 'unexpected', `Removed extra \`${text[i]}\``, `Unexpected “${text[i]}”: there is no matching opening bracket`);
       edit(i, 1, '');
       i++;
       continue;
@@ -791,8 +791,8 @@ function locate(text: string): Region {
   const q = firstContent(text, 0);
   if (q >= len) {
     throw new Error(text.trim()
-      ? 'No JSON found — the input contains only comments.'
-      : 'The input is empty — paste some JSON (or JSON-like text) to repair.');
+      ? 'No JSON found. The input contains only comments.'
+      : 'The input is empty. Paste some JSON (or JSON-like text) to repair.');
   }
   let start = 0;
   let fenceAt = -1;
@@ -807,7 +807,7 @@ function locate(text: string): Region {
     else {
       const any = find(/[[{]/g);
       if (!any) {
-        throw new Error('No JSON found — expected an object `{ … }` or an array `[ … ]` somewhere in the text. ' +
+        throw new Error('No JSON found. Expected an object `{ … }` or an array `[ … ]` somewhere in the text. ' +
           'The input looks like plain text.');
       }
       start = any.index;

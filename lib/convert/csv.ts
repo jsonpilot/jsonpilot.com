@@ -45,7 +45,7 @@ export function parseCSV(text: string, delimiter: Delimiter): string[][] {
     }
     field += c; i++;
   }
-  if (quoted) throw new Error('Unclosed quoted field — a “"” is missing its closing quote');
+  if (quoted) throw new Error('Unclosed quoted field: a “"” is missing its closing quote');
   if (field !== '' || row.length) { row.push(field); rows.push(row); }
   // Drop blank lines.
   return rows.filter((r) => !(r.length === 1 && r[0] === ''));
@@ -109,7 +109,7 @@ export function jsonToCsv(value: JsonValue, opts: { delimiter: Delimiter; header
   if (Array.isArray(value)) records = value;
   else if (isObject(value)) records = [value];
   else throw new Error('Expected an array of objects (or a single object) at the top level');
-  if (!records.length) throw new Error('The array is empty — nothing to convert');
+  if (!records.length) throw new Error('The array is empty, so there is nothing to convert');
 
   const d = opts.delimiter;
 

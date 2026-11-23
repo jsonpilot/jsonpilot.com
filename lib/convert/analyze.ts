@@ -6,14 +6,14 @@ type Explanation = { why: string; fix: string };
 /** Plain-English help for each parser message (matched by prefix). */
 const HELP: [RegExp, Explanation][] = [
   [/^Trailing comma/, { why: 'JSON doesn’t allow a comma after the last item in an object or array (JavaScript does).', fix: 'Delete the comma before the closing bracket.' }],
-  [/comma missing|Expected “,”/, { why: 'Two values sit next to each other with nothing separating them.', fix: 'Add a comma between the two items — usually at the end of the previous line.' }],
+  [/comma missing|Expected “,”/, { why: 'Two values sit next to each other with nothing separating them.', fix: 'Add a comma between the two items, usually at the end of the previous line.' }],
   [/single quotes/, { why: 'JSON strings and property names must use double quotes (").', fix: 'Replace the single quotes with double quotes.' }],
   [/property name in double quotes/, { why: 'Every property name must be a string in double quotes, e.g. "name".', fix: 'Wrap the key in double quotes.' }],
   [/Comments are not allowed/, { why: 'Standard JSON has no comments (JSONC and JSON5 do).', fix: 'Remove the comment, or convert the file with the JSONC to JSON tool.' }],
   [/Python/, { why: 'True, False and None are Python. JSON uses lowercase true, false and null.', fix: 'Change it to true, false or null.' }],
   [/not a valid JSON value/, { why: 'undefined, NaN and Infinity exist in JavaScript but not in JSON.', fix: 'Use null, or a string if you need to keep the text.' }],
-  [/Unterminated string/, { why: 'A string was opened with " but never closed — or it contains a raw line break.', fix: 'Add the closing quote, or write line breaks as \\n.' }],
-  [/Unexpected end of input/, { why: 'The document stops before every { and [ is closed — often a truncated file or API response.', fix: 'Add the missing closing brackets, or get the complete data.' }],
+  [/Unterminated string/, { why: 'A string was opened with " but never closed, or it contains a raw line break.', fix: 'Add the closing quote, or write line breaks as \\n.' }],
+  [/Unexpected end of input/, { why: 'The document stops before every { and [ is closed. This often means a truncated file or API response.', fix: 'Add the missing closing brackets, or get the complete data.' }],
   [/leading zeros/, { why: 'Numbers can’t start with 0 unless they are 0 or 0.x (e.g. 007 isn’t allowed).', fix: 'Remove the leading zeros, or make it a string if it’s a code like a ZIP.' }],
   [/Invalid escape|\\u escape/, { why: 'Only \\" \\\\ \\/ \\b \\f \\n \\r \\t and \\uXXXX are valid escapes in JSON strings.', fix: 'Escape the backslash itself (\\\\) or use a valid escape.' }],
   [/Control characters/, { why: 'Tabs and other control characters must be escaped inside strings.', fix: 'Replace them with \\t, \\n etc.' }],
@@ -48,7 +48,7 @@ function warningsFor(value: JsonValue, duplicates: { key: string; pos: number }[
   const w: string[] = [];
   for (const d of duplicates.slice(0, 5)) {
     const { line } = lineCol(text, d.pos);
-    w.push(`Duplicate key “${d.key}” on line ${line} — most parsers keep only the last value.`);
+    w.push(`Duplicate key “${d.key}” on line ${line}. Most parsers keep only the last value.`);
   }
   let unsafe = 0;
   let depth = 0;
@@ -59,10 +59,10 @@ function warningsFor(value: JsonValue, duplicates: { key: string; pos: number }[
     else if (isObject(v)) Object.keys(v).forEach((k) => walk(v[k], level + 1));
   };
   walk(value, 0);
-  if (unsafe) w.push(`${unsafe} integer${unsafe === 1 ? ' is' : 's are'} larger than 2^53 — JavaScript’s JSON.parse will silently round ${unsafe === 1 ? 'it' : 'them'}. Consider sending IDs as strings.`);
-  if (depth > 64) w.push(`Nesting is ${depth} levels deep — some parsers reject documents deeper than 64–512 levels.`);
+  if (unsafe) w.push(`${unsafe} integer${unsafe === 1 ? ' is' : 's are'} larger than 2^53. JavaScript’s JSON.parse will silently round ${unsafe === 1 ? 'it' : 'them'}. Consider sending IDs as strings.`);
+  if (depth > 64) w.push(`Nesting is ${depth} levels deep. Some parsers reject documents deeper than 64 to 512 levels.`);
   if (text.charCodeAt(0) === 0xfeff) w.push('The text starts with a byte-order mark (BOM), which some parsers reject.');
-  if (!isContainer(value)) w.push('The top-level value is a plain value, not an object or array — valid, but some APIs expect an object.');
+  if (!isContainer(value)) w.push('The top-level value is a plain value, not an object or array. That is valid, but some APIs expect an object.');
   return w;
 }
 
@@ -71,7 +71,7 @@ export async function analyzeErrors(text: string): Promise<{ report: string; sum
   try {
     const { value, duplicates } = parse(text);
     const warnings = warningsFor(value, duplicates, text);
-    const report = ['✓ No syntax errors — this is valid JSON.', ...(warnings.length ? ['', 'WARNINGS', ...warnings.map((x) => `  • ${x}`)] : [])].join('\n');
+    const report = ['✓ No syntax errors. This is valid JSON.', ...(warnings.length ? ['', 'WARNINGS', ...warnings.map((x) => `  • ${x}`)] : [])].join('\n');
     return { report, summary: warnings.length ? `Valid, ${warnings.length} warning${warnings.length === 1 ? '' : 's'}` : 'Valid JSON' };
   } catch (e) {
     if (!(e instanceof JsonSyntaxError)) throw e;
@@ -103,7 +103,7 @@ export async function analyzeErrors(text: string): Promise<{ report: string; sum
       lines.push('', 'Use the JSON Repair tool to apply these fixes in one click.');
     }
   } catch {
-    lines.push('Automatic repair can’t fix this one — use the location above to fix it by hand.');
+    lines.push('Automatic repair can’t fix this one. Use the location above to fix it by hand.');
   }
   return { report: lines.join('\n'), summary: `Error at line ${line}, column ${col}` };
 }

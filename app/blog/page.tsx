@@ -6,7 +6,7 @@ import { SITE } from '@/lib/site';
 
 export const metadata = {
   ...pageMeta({
-    title: 'Blog – JSON Guides & Tips',
+    title: 'Blog',
     description: 'Practical guides on working with JSON: fixing syntax errors, keeping numbers exact, cleaning up LLM output and converting to CSV and Excel.',
     path: '/blog',
   }),
@@ -33,7 +33,7 @@ export default function BlogIndex() {
         <div className="container">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }]} />
           <h1>JSON Guides &amp; Tips</h1>
-          <p className="lead">Practical, no-fluff articles on working with JSON — from fixing errors to shipping clean data.</p>
+          <p className="lead">Practical, easy articles on working with JSON, from fixing errors to shipping clean data.</p>
         </div>
       </section>
       <section className="section section-tight">

@@ -74,9 +74,9 @@ export default function Post() {
         path. Every difference is put into one of three groups:
       </p>
       <ul>
-        <li><strong>Added</strong> — the path exists only in the new file.</li>
-        <li><strong>Removed</strong> — the path exists only in the old file.</li>
-        <li><strong>Changed</strong> — the path exists in both files, but the value is different.</li>
+        <li><strong>Added</strong>: the path exists only in the new file.</li>
+        <li><strong>Removed</strong>: the path exists only in the old file.</li>
+        <li><strong>Changed</strong>: the path exists in both files, but the value is different.</li>
       </ul>
       <p>Here is an example:</p>
       <pre><code>{`// old.json

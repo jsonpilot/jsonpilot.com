@@ -52,12 +52,12 @@ export function formatBytes(n: number): string {
   return `${(n / 1024 / 1024).toFixed(2)} MB`;
 }
 
-/** "Duplicate key “user” (line 3) — only the last value is kept". `lineOf` maps a position to a line number. */
+/** "Duplicate key “user” on line 3. Only the last value is kept". `lineOf` maps a position to a line number. */
 export function duplicatesMessage(dups: DuplicateKey[], lineOf: (pos: number) => number): string {
   if (!dups.length) return '';
   const first = dups[0];
   const more = dups.length > 1 ? ` and ${plural(dups.length - 1, 'more')}` : '';
-  return `Duplicate key “${first.key}” on line ${lineOf(first.pos)}${more} — only the last value is kept`;
+  return `Duplicate key “${first.key}” on line ${lineOf(first.pos)}${more}. Only the last value is kept`;
 }
 
 export const SAMPLE: JsonValue = {

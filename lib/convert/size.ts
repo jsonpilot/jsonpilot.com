@@ -66,14 +66,14 @@ export async function analyzeSize(text: string, value: JsonValue): Promise<SizeR
 }
 
 const kb = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`);
-const pct = (part: number, whole: number) => (whole ? `${((part / whole) * 100).toFixed(1)}%` : '—');
+const pct = (part: number, whole: number) => (whole ? `${((part / whole) * 100).toFixed(1)}%` : 'n/a');
 
 export function formatSizeReport(r: SizeReport): string {
   const lines = [
     'SIZE',
     `  As pasted ............ ${kb(r.original)}`,
     `  Minified ............. ${kb(r.minified)}  (${pct(r.original - r.minified, r.original)} smaller)`,
-    r.gzip !== null ? `  Minified + gzip ...... ${kb(r.gzip)}  (${pct(r.original - r.gzip, r.original)} smaller — roughly what goes over the network)` : '  Minified + gzip ...... not supported in this browser',
+    r.gzip !== null ? `  Minified + gzip ...... ${kb(r.gzip)}  (${pct(r.original - r.gzip, r.original)} smaller, roughly what goes over the network)` : '  Minified + gzip ...... not supported in this browser',
     '',
     'STRUCTURE',
     `  Max nesting depth .... ${r.depth}`,

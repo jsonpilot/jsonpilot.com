@@ -66,7 +66,7 @@ function describe(e: ErrorObject): string {
     case 'enum': return `Must be one of: ${(p.allowedValues as unknown[]).map((v) => JSON.stringify(v)).join(', ')}`;
     case 'const': return `Must be ${JSON.stringify(p.allowedValue)}`;
     case 'format': return `Must be a valid ${p.format}`;
-    case 'uniqueItems': return `Items ${p.j} and ${p.i} are identical — items must be unique`;
+    case 'uniqueItems': return `Items ${p.j} and ${p.i} are identical, but items must be unique`;
     default: return e.message ? e.message.charAt(0).toUpperCase() + e.message.slice(1) : e.keyword;
   }
 }
@@ -74,7 +74,7 @@ function describe(e: ErrorObject): string {
 /** Make Ajv's log lines readable: 'strict mode: unknown keyword: "requred"' → 'Unknown keyword “requred” is ignored'. */
 function tidyWarning(w: string): string {
   const unknown = /unknown keyword: "([^"]+)"/.exec(w);
-  if (unknown) return `Unknown keyword “${unknown[1]}” is ignored — is it a typo?`;
+  if (unknown) return `Unknown keyword “${unknown[1]}” is ignored. Is it a typo?`;
   return w.replace(/^strict mode:\s*/, '').replace(/^\w/, (c) => c.toUpperCase());
 }
 

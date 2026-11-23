@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
   const { meta } = post;
-  const base = pageMeta({ title: meta.title, description: meta.description, path: postHref(meta.slug), absoluteTitle: true, ownImage: true });
+  const base = pageMeta({ title: meta.title, description: meta.description, path: postHref(meta.slug), ownImage: true });
   return {
     ...base,
     openGraph: {
@@ -78,7 +78,7 @@ export default async function PostPage({ params }: Props) {
         <div className="container container-narrow">
           <div className="post-cta">
             <h2>Try it yourself</h2>
-            <p>Free tools mentioned in this article — they run in your browser, so your data never leaves your device.</p>
+            <p>Free tools mentioned in this article. They run in your browser, so your data never leaves your device.</p>
             <ToolCards tools={meta.tools.map(getTool)} />
           </div>
 

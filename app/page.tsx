@@ -9,7 +9,7 @@ import { SITE, SOCIAL_LINKS } from '@/lib/site';
 import { TOOLS } from '@/lib/tools';
 
 export const metadata = pageMeta({
-  title: `Free Online JSON Validator & Formatter | ${SITE.name}`,
+  title: `Free Online JSON Validator & Formatter – ${SITE.name}`,
   absoluteTitle: true,
   description: 'Validate, format, repair and convert JSON online. Errors pinpointed by line and column, plus CSV, Excel and YAML converters. Free and private.',
   path: '/',
@@ -80,7 +80,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <h2>{TOOLS.length} free JSON tools</h2>
-            <p>Repair, convert, query, compare and generate code — every tool runs locally in your browser.</p>
+            <p>Repair, convert, query, compare and generate code. Every tool runs locally in your browser.</p>
           </div>
           <ToolDirectory />
         </div>

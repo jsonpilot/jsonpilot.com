@@ -65,7 +65,7 @@ function JsonToExcel() {
     }
   };
 
-  let status: StatusState = { kind: 'idle', text: 'Paste a JSON array of objects — one object per row.' };
+  let status: StatusState = { kind: 'idle', text: 'Paste a JSON array of objects, one object per row.' };
   if (analysis.kind === 'invalid') status = { kind: 'error', label: 'Invalid JSON', text: 'Fix the error to continue.' };
   else if (error) status = { kind: 'error', label: 'Can’t make a sheet', text: error };
   else if (sheet) status = { kind: 'ok', label: 'Ready', text: `${plural(sheet.rows.length, 'row')} × ${plural(sheet.header.length || sheet.rows[0]?.length || 0, 'column')}` };
@@ -100,7 +100,7 @@ function JsonToExcel() {
             {sheet ? <SheetPreview header={sheet.header} rows={sheet.rows} /> : <p className="table-empty">A preview of the sheet appears here.</p>}
           </div>
           {sheet && sheet.rows.length > PREVIEW_ROWS && (
-            <footer className="pane-foot"><span className="pane-note">Previewing {PREVIEW_ROWS} of {sheet.rows.length.toLocaleString()} rows — the file contains all of them.</span></footer>
+            <footer className="pane-foot"><span className="pane-note">Previewing {PREVIEW_ROWS} of {sheet.rows.length.toLocaleString()} rows. The file contains all of them.</span></footer>
           )}
         </section>
       </div>
@@ -152,7 +152,7 @@ function ExcelToJson() {
     } catch (e) {
       setBook(null);
       out.current?.set('');
-      setStatus({ kind: 'error', label: 'Can’t read this file', text: /zip|xlsx|spreadsheet/i.test((e as Error).message) ? 'Only .xlsx workbooks are supported — save .xls or .ods files as .xlsx first.' : (e as Error).message });
+      setStatus({ kind: 'error', label: 'Can’t read this file', text: /zip|xlsx|spreadsheet/i.test((e as Error).message) ? 'Only .xlsx workbooks are supported. Save .xls or .ods files as .xlsx first.' : (e as Error).message });
     }
   };
 
@@ -242,7 +242,7 @@ function ExcelToJson() {
             <button type="button" className="btn btn-primary btn-sm" onClick={() => fileInput.current?.click()}>
               <Icon name="upload" />{book ? 'Choose another file' : 'Choose file'}
             </button>
-            <p className="file-drop-note"><Icon name="shield" size={14} /> Read in your browser — never uploaded.</p>
+            <p className="file-drop-note"><Icon name="shield" size={14} /> Read in your browser, never uploaded.</p>
             <input
               ref={fileInput}
               type="file"

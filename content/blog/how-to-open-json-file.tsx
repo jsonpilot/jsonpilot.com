@@ -3,7 +3,7 @@ import type { PostMeta } from '@/lib/blog';
 
 export const meta: PostMeta = {
   slug: 'how-to-open-json-file',
-  title: 'How to Open a JSON File on Windows, Mac or Phone?',
+  title: 'How to Open a JSON File on Any Device?',
   description: 'How to open a JSON file on Windows, Mac or your phone: in a browser, Notepad, VS Code or Excel. Plus an easy way to read big JSON files.',
   date: '2026-11-23',
   readingMinutes: 6,

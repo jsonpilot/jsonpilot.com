@@ -6,8 +6,8 @@ import { pageMeta } from '@/lib/metadata';
 import { SITE, SOCIAL_LINKS } from '@/lib/site';
 
 export const metadata = pageMeta({
-  title: 'Contact Us',
-  description: 'Have a question, idea or bug report about JSONPilot’s JSON tools? Email the team — we read every message.',
+  title: 'Contact',
+  description: 'Have a question, idea or bug report about JSONPilot’s JSON tools? Email the team. We read every message.',
   path: '/contact',
 });
 
@@ -42,7 +42,7 @@ export default function ContactPage() {
             <li>the tool you were using (for example <Link href="/json-to-csv">JSON to CSV</Link>) and the options you picked;</li>
             <li>what you expected to happen, and what happened instead;</li>
             <li>your browser and operating system;</li>
-            <li>a small sample that shows the problem — <strong>remove any personal or confidential data first</strong>.</li>
+            <li>a small sample that shows the problem. <strong>Remove any personal or confidential data first</strong>.</li>
           </ul>
           <p>
             Your JSON never leaves your browser while you use our tools, so we can only see data you choose to send us.

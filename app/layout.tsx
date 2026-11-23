@@ -22,8 +22,8 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variab
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `Free Online JSON Validator & Formatter | ${SITE.name}`, template: `%s | ${SITE.name}` },
-  description: 'Validate, format, minify and explore JSON instantly. Runs entirely in your browser — fast, free and private.',
+  title: { default: `Free Online JSON Validator & Formatter – ${SITE.name}`, template: `%s – ${SITE.name}` },
+  description: 'Validate, format, minify and explore JSON instantly. Runs entirely in your browser. Fast, free and private.',
   applicationName: SITE.name,
   icons: {
     icon: [

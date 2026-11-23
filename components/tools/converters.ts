@@ -151,7 +151,7 @@ INSERT INTO users (id, name, email, is_active, created_at) VALUES
 const SAMPLE_JWT =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2MzcxNjQwMCwiZXhwIjoxOTIxNDgyODAwfQ.cjc3-n0ZKe0ELUlcuixiCBb5w9W9nW0pzS0P6gkVFT0';
 
-const SAMPLE_TEXT = 'Line one\nShe said "hello" — and left.\tTabbed\\path';
+const SAMPLE_TEXT = 'Line one\nShe said "hello" and left.\tTabbed\\path';
 
 /* ---------- Shared option sets ---------- */
 
@@ -235,7 +235,7 @@ const BASE: Record<Exclude<ConverterId, `json-to-${CodeLangId}`>, ConverterDef> 
   },
 
   'csv-to-json': {
-    input: { label: 'CSV', language: 'text', accept: '.csv,.tsv,.txt,text/csv,text/plain', placeholder: 'Paste CSV here — first row as column names…', sample: SAMPLE_CSV },
+    input: { label: 'CSV', language: 'text', accept: '.csv,.tsv,.txt,text/csv,text/plain', placeholder: 'Paste CSV here, with column names in the first row…', sample: SAMPLE_CSV },
     output: { label: 'JSON', language: 'json', fileName: 'data.json', mime: 'application/json' },
     options: [
       { id: 'delimiter', label: 'Delimiter', type: 'select', default: 'auto', choices: [['auto', 'Auto-detect'], ...DELIMITERS] },
@@ -389,7 +389,7 @@ const BASE: Record<Exclude<ConverterId, `json-to-${CodeLangId}`>, ConverterDef> 
   },
 
   'json-repair': {
-    input: { label: 'Broken JSON', language: 'json', accept: '.json,.txt,application/json,text/plain', placeholder: 'Paste broken JSON — LLM output, JS objects, Python dicts, truncated data…', sample: SAMPLE_BROKEN },
+    input: { label: 'Broken JSON', language: 'json', accept: '.json,.txt,application/json,text/plain', placeholder: 'Paste broken JSON: LLM output, JS objects, Python dicts, truncated data…', sample: SAMPLE_BROKEN },
     output: { label: 'Repaired JSON', language: 'json', fileName: 'repaired.json', mime: 'application/json' },
     options: [KEEP_OR_INDENT],
     async run(input, o) {
@@ -397,7 +397,7 @@ const BASE: Record<Exclude<ConverterId, `json-to-${CodeLangId}`>, ConverterDef> 
       const { repairJson } = await import('@/lib/convert/repair');
       const r = await guard(() => repairJson(input));
       const output = o.indent === 'keep' ? r.output : stringify(parseJsonInput(r.output), indentOf(o.indent));
-      if (!r.changed) return { output, summary: 'Already valid — nothing to repair' };
+      if (!r.changed) return { output, summary: 'Already valid, nothing to repair' };
       const list = r.fixes.slice(0, 4).map((f) => f.message).join(' · ');
       return { output, summary: `${plural(r.fixes.length, 'fix')}: ${list}${r.fixes.length > 4 ? ' …' : ''}` };
     },
@@ -493,7 +493,7 @@ const BASE: Record<Exclude<ConverterId, `json-to-${CodeLangId}`>, ConverterDef> 
         const text = await guard(() => base64Decode(input));
         const a = analyse(text);
         return a.kind === 'valid'
-          ? { output: stringify(a.value, 2), summary: 'Decoded — the result is JSON (formatted)' }
+          ? { output: stringify(a.value, 2), summary: 'Decoded. The result is JSON (formatted)' }
           : { output: text, summary: `Decoded ${plural(text.length, 'character')}` };
       }
       const output = base64Encode(input, { urlSafe: !!o.urlSafe, lineBreaks: !!o.lineBreaks });
@@ -502,7 +502,7 @@ const BASE: Record<Exclude<ConverterId, `json-to-${CodeLangId}`>, ConverterDef> 
   },
 
   'jwt-decoder': {
-    input: { label: 'JWT', language: 'text', accept: '.txt,text/plain', placeholder: 'Paste a JWT (eyJhbGciOi…) — "Bearer " prefixes are fine…', sample: SAMPLE_JWT },
+    input: { label: 'JWT', language: 'text', accept: '.txt,text/plain', placeholder: 'Paste a JWT (eyJhbGciOi…). "Bearer " prefixes are fine…', sample: SAMPLE_JWT },
     output: { label: 'Decoded', language: 'json', fileName: 'jwt.json', mime: 'application/json' },
     options: [],
     async run(input) {

@@ -34,7 +34,7 @@ export async function countTokens(text: string, opts: { minifyFirst: boolean }) 
 
 export function formatTokenReport(r: Awaited<ReturnType<typeof countTokens>>): string {
   const lines = [
-    `Counted ${r.characters.toLocaleString()} characters${r.minified ? ' (after minifying — whitespace costs tokens too)' : ''}`,
+    `Counted ${r.characters.toLocaleString()} characters${r.minified ? ' (after minifying, since whitespace costs tokens too)' : ''}`,
     '',
     ...r.rows.map((row) => `${(row.exact ? '' : '≈ ') + row.tokens.toLocaleString()}`.padStart(12) + `  ${row.model}`),
     '',

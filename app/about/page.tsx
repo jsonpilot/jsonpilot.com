@@ -5,9 +5,8 @@ import { pageMeta } from '@/lib/metadata';
 import { SITE } from '@/lib/site';
 
 export const metadata = pageMeta({
-  title: 'About JSONPilot – Free, Private JSON Tools',
+  title: 'About',
   description: 'JSONPilot is a free, private toolkit to validate, format, repair and convert JSON and generate code. Everything runs in your browser.',
-  absoluteTitle: true,
   path: '/about',
 });
 
@@ -17,7 +16,7 @@ const OFFERS = [
   ['Convert', 'Convert JSON to and from CSV, Excel, YAML, XML and SQL, create Markdown tables, and flatten nested data.'],
   ['Generate code & schemas', 'Turn a JSON sample into TypeScript, Python, Java, C#, Go, Kotlin, Swift, Rust or PHP types, or a JSON Schema.'],
   ['Compare & validate', 'Diff two documents by path, deep-merge them, and validate data against JSON Schema drafts 04 to 2020-12.'],
-  ['Encode & decode', 'Escape and unescape strings, Base64-encode JSON, and decode JWTs — without sending tokens to a server.'],
+  ['Encode & decode', 'Escape and unescape strings, Base64-encode JSON, and decode JWTs without sending tokens to a server.'],
 ];
 
 export default function AboutPage() {
@@ -61,7 +60,7 @@ export default function AboutPage() {
 
         <h2>Contact us</h2>
         <p>
-          Have a question, an idea or a bug to report? Email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> — see the{' '}
+          Have a question, an idea or a bug to report? Email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. See the{' '}
           <Link href="/contact">contact page</Link> for what to include.
         </p>
       </div>

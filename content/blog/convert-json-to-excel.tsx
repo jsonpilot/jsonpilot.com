@@ -32,7 +32,7 @@ export default function Post() {
       <h2>What kind of JSON works best in Excel?</h2>
       <p>
         A spreadsheet is a grid of rows and columns. The JSON that fits it best is an <em>array of objects</em>. An array
-        is a list in square brackets. An object is a group of key–value pairs in curly braces.
+        is a list in square brackets. An object is a group of key-value pairs in curly braces.
       </p>
       <pre><code>{`[
   { "id": 1, "name": "Ada", "email": "ada@example.com" },
