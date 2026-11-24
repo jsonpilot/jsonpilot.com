@@ -61,7 +61,10 @@ export default function ContactPage() {
               <ul className="contact-social">
                 {social.map((s) => (
                   <li key={s.icon}>
-                    <a href={s.href} rel="noopener me" target="_blank"><SocialIcon name={s.icon} /> {s.label.replace(`${SITE.name} on `, '')}</a>
+                    <a className="contact-social-link" href={s.href} rel="noopener me" target="_blank" aria-label={s.label}>
+                      <SocialIcon name={s.icon} />
+                      <span>{s.name}</span>
+                    </a>
                   </li>
                 ))}
               </ul>

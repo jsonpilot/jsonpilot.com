@@ -67,7 +67,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Formatter',
       lead: 'Beautify messy or minified JSON into clean, readable, consistently indented code, using 2 spaces, 4 spaces or tabs.',
-      metaTitle: 'JSON Formatter & Beautifier Online',
+      metaTitle: 'Online JSON Formatter & Beautifier',
       metaDescription: 'Format and beautify JSON online with 2-space, 4-space or tab indentation. Sort keys, fold sections and undo changes. Free, fast and private.',
       howTo: [
         'Paste minified or messy JSON into the editor, or upload a .json file.',
@@ -86,7 +86,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Minifier',
       lead: 'Compress JSON by removing every unnecessary space and line break, for smaller payloads and faster transfers.',
-      metaTitle: 'JSON Minifier: Compress JSON Online',
+      metaTitle: 'Online JSON Minifier',
       metaDescription: 'Minify JSON online by stripping whitespace and line breaks. See the size before and after, then copy or download the result. Runs entirely in your browser.',
       howTo: [
         'Paste formatted JSON into the editor, or upload a .json file.',
@@ -105,7 +105,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Viewer',
       lead: 'Explore large or deeply nested JSON as a collapsible tree. See the size of every object and array at a glance.',
-      metaTitle: 'JSON Viewer: Explore JSON as a Tree',
+      metaTitle: 'Online JSON Viewer',
       metaDescription: 'View JSON online as a collapsible tree. Expand only what you need, see item counts and open large files smoothly. Free and runs in your browser.',
       howTo: [
         'Paste JSON into the Code tab, upload a file, or drag one onto the viewer.',
@@ -125,7 +125,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON to CSV Converter',
       lead: 'Turn an array of JSON objects into a CSV file you can open in Excel, Google Sheets or Numbers. Nested objects are flattened into columns.',
-      metaTitle: 'JSON to CSV Converter Online',
+      metaTitle: 'JSON to CSV Converter',
       metaDescription: 'Convert JSON to CSV online. Nested objects become dot-notation columns, quotes and commas are escaped correctly. Free and runs in your browser.',
       howTo: [
         'Paste a JSON array of objects into the left editor, or upload a .json file.',
@@ -144,7 +144,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'CSV to JSON Converter',
       lead: 'Convert CSV exported from Excel, Google Sheets or a database into a clean JSON array. The delimiter is detected automatically.',
-      metaTitle: 'CSV to JSON Converter Online',
+      metaTitle: 'CSV to JSON Converter',
       metaDescription: 'Convert CSV to JSON online. Auto-detects commas, semicolons, tabs and pipes, handles quoted fields and keeps ZIP codes as text. Free and private.',
       howTo: [
         'Paste CSV into the left editor, or upload a .csv / .tsv file.',
@@ -163,7 +163,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON to XML Converter',
       lead: 'Convert JSON into well-formed XML. Keys become elements, arrays become repeated elements, and @-prefixed keys become attributes.',
-      metaTitle: 'JSON to XML Converter Online',
+      metaTitle: 'JSON to XML Converter',
       metaDescription: 'Convert JSON to XML online with attributes, repeated elements and safe escaping. Choose the root element and indentation. Runs entirely in your browser.',
       howTo: [
         'Paste JSON into the left editor, or upload a .json file.',
@@ -182,7 +182,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'XML to JSON Converter',
       lead: 'Parse XML documents, RSS feeds or SOAP responses into JSON. Repeated elements become arrays automatically.',
-      metaTitle: 'XML to JSON Converter Online',
+      metaTitle: 'XML to JSON Converter',
       metaDescription: 'Convert XML to JSON online. Keeps attributes, turns repeated elements into arrays and reports XML syntax errors. Runs entirely in your browser.',
       howTo: [
         'Paste XML into the left editor, or upload an .xml file.',
@@ -202,7 +202,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Pretty Print',
       lead: 'Turn a single line of JSON from an API response, a log file or a database column into neatly indented, readable text.',
-      metaTitle: 'JSON Pretty Print: Make JSON Readable',
+      metaTitle: 'JSON Pretty Print Online',
       metaDescription: 'Pretty print JSON online. Turn a one-line API response or log entry into indented, highlighted JSON in one click. Numbers stay exact. Free.',
       howTo: [
         'Paste the compact JSON, for example a response copied from your browser’s network tab.',
@@ -240,7 +240,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Repair',
       lead: 'Fix broken JSON automatically: unquoted keys, single quotes, trailing commas, comments, Python True/None, missing brackets and the code fences around ChatGPT replies.',
-      metaTitle: 'JSON Repair: Fix Invalid & AI-Generated JSON',
+      metaTitle: 'Online JSON Repair Tool',
       metaDescription: 'Fix broken JSON online: trailing commas, single quotes, unquoted keys, comments, Python literals and truncated LLM output. Every fix is listed.',
       howTo: [
         'Paste the broken JSON: a JavaScript object, a Python dict, a truncated response or an LLM reply.',
@@ -259,7 +259,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Error Analyzer',
       lead: 'Find out exactly why your JSON fails to parse: the error, the line it’s on, the likely cause and how to fix it. You also get warnings about issues that parse fine but cause bugs later.',
-      metaTitle: 'JSON Error Analyzer: Explain Parse Errors',
+      metaTitle: 'JSON Error Analyzer',
       metaDescription: 'Find out why JSON fails to parse: error position, likely cause and how to fix it, plus hidden problems like duplicate keys and unsafe big numbers.',
       howTo: [
         'Paste the JSON that your code or API rejects.',
@@ -278,7 +278,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSONC & JSON5 to JSON',
       lead: 'Convert JSON with comments (tsconfig.json, VS Code settings, devcontainer.json) or JSON5 into strict JSON that any parser accepts.',
-      metaTitle: 'JSONC to JSON: Remove Comments & Commas',
+      metaTitle: 'JSONC to JSON Converter',
       metaDescription: 'Convert JSONC or JSON5 to standard JSON online. Removes comments and trailing commas and quotes keys, keeping your formatting. Free and private.',
       howTo: [
         'Paste a JSONC or JSON5 file, or upload it.',
@@ -299,7 +299,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Table Viewer',
       lead: 'View an array of JSON objects as a sortable, filterable table. It is the quickest way to scan API results and spot missing or odd values.',
-      metaTitle: 'JSON Table Viewer: See JSON as a Table',
+      metaTitle: 'JSON Table Viewer',
       metaDescription: 'View JSON arrays as a sortable, filterable table online. Nested objects become columns and missing values stand out. Export to CSV. Free.',
       howTo: [
         'Paste a JSON array of objects, or JSON that contains one. The first array found is used.',
@@ -318,7 +318,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSONPath Tester',
       lead: 'Test JSONPath expressions against your data and see the matches instantly. Filters, wildcards, recursive descent and slices all work.',
-      metaTitle: 'JSONPath Tester: Evaluate Queries Online',
+      metaTitle: 'JSONPath Tester',
       metaDescription: 'Test JSONPath expressions online with filters, wildcards, recursive descent and slices. See matching values and paths live. Free and private.',
       howTo: [
         'Paste your JSON on the left.',
@@ -337,7 +337,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Search',
       lead: 'Search a JSON document for a key or value and get the full path to every match. It helps you find where a field lives in a large API response.',
-      metaTitle: 'JSON Search: Find Keys & Values by Path',
+      metaTitle: 'JSON Search Tool',
       metaDescription: 'Search JSON keys and values online and get the JSONPath of every match. Case-sensitive and regex search supported. Runs entirely in your browser.',
       howTo: [
         'Paste the JSON to search.',
@@ -356,7 +356,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Size Analyzer',
       lead: 'Find out what makes a JSON payload large: total, minified and gzipped size, the biggest branches, the most repeated keys, and how deep it goes.',
-      metaTitle: 'JSON Size Analyzer: See What Takes Space',
+      metaTitle: 'JSON Size Analyzer',
       metaDescription: 'Analyse JSON size online: raw, minified and gzip size, largest paths, repeated keys and depth. Find what to trim from API responses. Free.',
       howTo: [
         'Paste the JSON payload, or upload a file.',
@@ -375,7 +375,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Token Counter',
       lead: 'Count how many tokens your JSON or prompt uses before sending it to an LLM, and see how much minifying saves.',
-      metaTitle: 'JSON Token Counter for GPT & Other LLMs',
+      metaTitle: 'JSON Token Counter',
       metaDescription: 'Count tokens in JSON or text for GPT-4o, GPT-4 and other LLMs. Compare formatted vs minified size and estimate costs. Runs entirely in your browser.',
       howTo: [
         'Paste the JSON or prompt you plan to send.',
@@ -396,7 +396,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON to YAML Converter',
       lead: 'Convert JSON into clean YAML for Kubernetes manifests, GitHub Actions, Docker Compose and other config files.',
-      metaTitle: 'JSON to YAML Converter Online',
+      metaTitle: 'JSON to YAML Converter',
       metaDescription: 'Convert JSON to YAML online. Clean block style, safe quoting of strings like “yes” and “08”, exact numbers and 2- or 4-space indent. Runs in your browser.',
       howTo: [
         'Paste JSON on the left, or upload a .json file.',
@@ -415,7 +415,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'YAML to JSON Converter',
       lead: 'Convert YAML (Kubernetes, OpenAPI, CI configs) to JSON, with clear error messages when the YAML isn’t valid.',
-      metaTitle: 'YAML to JSON Converter Online',
+      metaTitle: 'YAML to JSON Converter',
       metaDescription: 'Convert YAML to JSON online. Supports anchors, aliases and multi-document files, reports errors by line, and keeps big numbers exact. Runs in your browser.',
       howTo: [
         'Paste YAML on the left, or upload a .yaml / .yml file.',
@@ -434,7 +434,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON to Excel Converter',
       lead: 'Turn an array of JSON objects into a real Excel spreadsheet (.xlsx) with one row per object and one column per key.',
-      metaTitle: 'JSON to Excel Converter: Download .xlsx',
+      metaTitle: 'JSON to Excel Converter',
       metaDescription: 'Convert JSON to Excel online and download an .xlsx file. Nested objects become columns, numbers stay numbers, and big IDs stay exact. Runs in your browser.',
       howTo: [
         'Paste a JSON array of objects, or upload a .json file.',
@@ -453,7 +453,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'Excel to JSON Converter',
       lead: 'Upload an Excel workbook (.xlsx) and convert any sheet to a JSON array. The first row becomes the keys.',
-      metaTitle: 'Excel to JSON Converter: .xlsx to JSON',
+      metaTitle: 'Excel to JSON Converter',
       metaDescription: 'Convert Excel .xlsx files to JSON online. Pick a sheet, use the first row as keys, keep numbers, booleans and dates. Your file is never uploaded.',
       howTo: [
         'Choose an .xlsx file or drop it onto the page.',
@@ -472,7 +472,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON to SQL Converter',
       lead: 'Generate CREATE TABLE and INSERT statements from a JSON array, for PostgreSQL, MySQL, SQLite or SQL Server.',
-      metaTitle: 'JSON to SQL Converter: INSERT Statements',
+      metaTitle: 'JSON to SQL Converter',
       metaDescription: 'Convert JSON to SQL INSERT statements for PostgreSQL, MySQL, SQLite and SQL Server. Infers column types and escapes values safely. Free.',
       howTo: [
         'Paste a JSON array of objects. Each object becomes a row.',
@@ -491,7 +491,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'SQL to JSON Converter',
       lead: 'Convert SQL INSERT statements, or a whole dump file, into a JSON array of objects.',
-      metaTitle: 'SQL to JSON Converter Online',
+      metaTitle: 'SQL to JSON Converter',
       metaDescription: 'Convert SQL INSERT statements and dumps to JSON online. Reads column names from INSERT or CREATE TABLE and handles multi-row inserts. Free.',
       howTo: [
         'Paste INSERT INTO … VALUES statements, or a mysqldump / pg_dump excerpt.',
@@ -529,7 +529,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'Flatten & Unflatten JSON',
       lead: 'Flatten nested JSON into single-level key paths like address.city, or turn flat keys back into nested objects.',
-      metaTitle: 'Flatten & Unflatten JSON Online',
+      metaTitle: 'Flatten & Unflatten JSON',
       metaDescription: 'Flatten nested JSON to dot-notation keys, or unflatten it back, online. Choose the separator and array style. Great for CSV and env vars. Free.',
       howTo: [
         'Paste nested JSON (or flat JSON to unflatten).',
@@ -550,8 +550,8 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Schema Validator',
       lead: 'Check that JSON data matches a JSON Schema. Every problem is listed with its path and a clear explanation.',
-      metaTitle: 'JSON Schema Validator: Drafts 04 to 2020-12',
-      metaDescription: 'Validate JSON against a JSON Schema online. Drafts 04 to 2020-12, formats like email and date-time, every error listed with its path. Free.',
+      metaTitle: 'JSON Schema Validator',
+      metaDescription: 'Validate JSON against a JSON Schema online. Formats like email and date-time are checked, and every error is listed with its path. Free.',
       howTo: [
         'Paste your JSON data on the left and your JSON Schema on the right.',
         'Validation runs as you type.',
@@ -570,8 +570,8 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Schema Generator',
       lead: 'Generate a JSON Schema from a sample document. Types, required fields, nested objects, arrays and common formats are inferred for you.',
-      metaTitle: 'JSON Schema Generator: Schema from Sample JSON',
-      metaDescription: 'Generate a JSON Schema (2020-12 or draft-07) from sample JSON. Infers types, required keys, nested objects, arrays and formats. Free and private.',
+      metaTitle: 'JSON Schema Generator',
+      metaDescription: 'Generate a JSON Schema from sample JSON online. Infers types, required keys, nested objects, arrays and formats. Free and private.',
       howTo: [
         'Paste a representative JSON sample. The more variety in arrays, the better the schema.',
         'Choose the draft and whether to allow extra properties or detect formats.',
@@ -589,7 +589,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Diff',
       lead: 'Compare two JSON documents and see exactly what was added, removed or changed. It compares by path, not by line, so formatting and key order don’t matter.',
-      metaTitle: 'JSON Diff: Compare Two JSON Files',
+      metaTitle: 'JSON Compare & Diff Tool',
       metaDescription: 'Compare two JSON documents online. Lists every added, removed and changed value by path, ignoring formatting and key order. Runs entirely in your browser.',
       howTo: [
         'Paste the original JSON on the left and the modified JSON on the right.',
@@ -608,7 +608,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Merge',
       lead: 'Deep-merge two JSON documents. It is handy for config files, defaults and overrides, or combining API responses.',
-      metaTitle: 'JSON Merge: Deep Merge Two JSON Objects',
+      metaTitle: 'JSON Merge Tool',
       metaDescription: 'Deep-merge two JSON objects online. Choose how arrays are combined and which side wins on conflicts. Runs entirely in your browser.',
       howTo: [
         'Paste the base JSON on the left and the JSON to merge in on the right.',
@@ -629,7 +629,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Escape',
       lead: 'Escape text so it can be placed inside a JSON string: quotes, backslashes, line breaks, tabs and control characters are converted to escape sequences.',
-      metaTitle: 'JSON Escape: Escape Strings for JSON',
+      metaTitle: 'JSON Escape Tool',
       metaDescription: 'Escape text for a JSON string online: quotes, backslashes, newlines, tabs and control characters, optionally non-ASCII too. Free and private.',
       howTo: [
         'Paste the text: a message, an HTML snippet, a file path or a whole JSON document.',
@@ -648,7 +648,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Unescape',
       lead: 'Turn an escaped JSON string, full of \\" and \\n, back into readable text or JSON. Strings escaped more than once are unescaped all the way.',
-      metaTitle: 'JSON Unescape: Decode Escaped Strings',
+      metaTitle: 'JSON Unescape Tool',
       metaDescription: 'Unescape JSON strings online. Turns \\", \\n and \\uXXXX back into text, handles double-escaped logs and formats JSON results. Free.',
       howTo: [
         'Paste the escaped string, with or without its surrounding quotes.',
@@ -667,7 +667,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JSON Stringify',
       lead: 'Convert a JSON document into a single quoted string, ready to embed in another JSON value, a test fixture, an environment variable or source code.',
-      metaTitle: 'JSON Stringify: Convert JSON to a String',
+      metaTitle: 'JSON Stringify Tool',
       metaDescription: 'Stringify JSON online: turn a JSON document into an escaped string literal, optionally minified, like JSON.stringify twice. Free and private.',
       howTo: [
         'Paste valid JSON.',
@@ -705,7 +705,7 @@ export const TOOLS: Tool[] = [
     page: {
       title: 'JWT Decoder',
       lead: 'Decode a JSON Web Token to see its header and payload, with issued-at and expiry times shown in readable dates.',
-      metaTitle: 'JWT Decoder: Decode JSON Web Tokens',
+      metaTitle: 'JWT Decoder',
       metaDescription: 'Decode JWTs online: read the header and payload claims, see issued-at and expiry times. The token never leaves your browser. Free and private.',
       howTo: [
         'Paste the token. A “Bearer ” prefix is removed automatically.',
@@ -738,7 +738,7 @@ function codeGenerators(): Tool[] {
       ],
     },
     {
-      slug: 'python', heading: 'Dataclass & Pydantic Generator', kw: 'dataclass, Pydantic, TypedDict', name: 'Python', what: 'classes', styles: 'dataclasses, Pydantic models or TypedDict',
+      slug: 'python', heading: 'Class Generator', kw: 'dataclass, Pydantic, TypedDict', name: 'Python', what: 'classes', styles: 'dataclasses, Pydantic models or TypedDict',
       usage: 'Ideal for typed models in FastAPI, requests or data pipelines.',
       notes: [
         { heading: 'Pydantic aliases', text: 'Keys that aren’t valid Python names (user-name, class) become snake_case fields with an alias, so the model still validates the original JSON.' },
@@ -746,7 +746,7 @@ function codeGenerators(): Tool[] {
       ],
     },
     {
-      slug: 'java', heading: 'Class (POJO) Generator', kw: 'Jackson, records, Lombok', name: 'Java', what: 'classes', styles: 'Jackson classes, records or Lombok @Data',
+      slug: 'java', heading: 'Class Generator', kw: 'Jackson, records, Lombok', name: 'Java', what: 'classes', styles: 'Jackson classes, records or Lombok @Data',
       usage: 'Ideal for Spring Boot, Retrofit or any Jackson-based project.',
       notes: [
         { heading: 'Jackson annotations', text: 'Fields whose JSON name isn’t a valid Java name get @JsonProperty, so mapping works both ways.' },
@@ -786,7 +786,7 @@ function codeGenerators(): Tool[] {
       ],
     },
     {
-      slug: 'rust', heading: 'Struct Generator (Serde)', kw: 'serde', name: 'Rust', what: 'structs', styles: 'serde structs',
+      slug: 'rust', heading: 'Struct Generator', kw: 'serde', name: 'Rust', what: 'structs', styles: 'serde structs',
       usage: 'Ideal for deserializing with serde and serde_json.',
       notes: [
         { heading: 'Serde attributes', text: 'Structs derive Serialize and Deserialize, and #[serde(rename = "…")] keeps the original key names.' },

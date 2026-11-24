@@ -13,15 +13,12 @@ export const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ] as const;
 
-/**
- * Social profiles shown in the footer. TODO: replace the "#" placeholders with the real profile URLs
- * (an entry with an empty href is hidden).
- */
-export const SOCIAL_LINKS: { label: string; icon: 'x' | 'github' | 'linkedin' | 'facebook'; href: string }[] = [
-  { label: 'JSONPilot on X', icon: 'x', href: '#' },
-  { label: 'JSONPilot on GitHub', icon: 'github', href: '#' },
-  { label: 'JSONPilot on LinkedIn', icon: 'linkedin', href: '#' },
-  { label: 'JSONPilot on Facebook', icon: 'facebook', href: '#' },
+/** Social profiles (@jsonpilot everywhere), shown in the footer, on the contact page and in the home page's Organization data. */
+export const SOCIAL_LINKS: { label: string; name: string; icon: 'x' | 'github' | 'linkedin' | 'facebook'; href: string }[] = [
+  { label: 'JSONPilot on X', name: 'X', icon: 'x', href: 'https://x.com/jsonpilot' },
+  { label: 'JSONPilot on GitHub', name: 'GitHub', icon: 'github', href: 'https://github.com/jsonpilot' },
+  { label: 'JSONPilot on LinkedIn', name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/jsonpilot' },
+  { label: 'JSONPilot on Facebook', name: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/jsonpilot' },
 ];
 
 export const FOOTER_LINKS = [

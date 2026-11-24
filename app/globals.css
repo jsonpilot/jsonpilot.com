@@ -691,6 +691,9 @@ p a:not(.btn), li > a:not([class]):not(.btn):where(.prose *, .answer *) { text-d
 .contact-notes { padding-bottom: 80px; }
 .contact-social { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 10px; }
 .contact-social li { margin: 0 !important; }
+.contact-social a, .contact-social a:hover {
+  text-decoration: none;
+}
 .contact-social a {
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
   border: 1px solid var(--border); color: var(--text-2); font-weight: 600; font-size: 14px; text-decoration: none;
