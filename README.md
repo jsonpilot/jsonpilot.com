@@ -1,9 +1,26 @@
-# JSONPilot
+<p align="center">
+  <a href="https://jsonpilot.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+      <img src="docs/images/logo.svg" alt="JSONPilot" width="300">
+    </picture>
+  </a>
+</p>
 
-Free, private JSON tools — validator, formatter, repair, viewers, converters, code generators and more —
-https://jsonpilot.com
+<p align="center"><b>The source of <a href="https://jsonpilot.com/">jsonpilot.com</a>: 44 free, private JSON tools that run in your browser.</b></p>
 
-Built with **Next.js 16 (App Router) + TypeScript**, exported as a **static site**. All JSON processing
+<p align="center">
+  <a href="https://jsonpilot.com/"><b>Live site</b></a> ·
+  <a href="https://github.com/jsonpilot/jsonpilot">About JSONPilot</a> ·
+  <a href="https://github.com/jsonpilot/jsonpilot/issues/new/choose">Report a bug or suggest a tool</a> ·
+  <a href="https://github.com/jsonpilot/.github/blob/main/CONTRIBUTING.md">Contributing</a>
+</p>
+
+<p align="center">
+  <a href="https://jsonpilot.com/"><img src="docs/images/home-dark.png" alt="JSONPilot in dark mode: the JSON Validator and Formatter with formatted sample JSON, line numbers and a Valid JSON status" width="100%"></a>
+</p>
+
+Validator, formatter, repair, viewers, converters, code generators and more. Built with **Next.js 16 (App Router) + TypeScript**, exported as a **static site**. All JSON processing
 happens in the browser; there is no backend.
 
 ## Commands
